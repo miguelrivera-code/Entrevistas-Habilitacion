@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevista Operador de Traslado</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;font-size:16px}
+  .container{max-width:680px;margin:0 auto;padding:1.5rem 1rem 4rem}
+  .header{background:#fff;border-bottom:1px solid #e5e5e0;padding:1rem 1.5rem;margin-bottom:1.5rem;border-radius:12px}
+  .header h1{font-size:18px;font-weight:600;color:#1a1a1a}
+  .header p{font-size:13px;color:#888;margin-top:3px}
+  .nav{display:flex;gap:.5rem;margin-bottom:1.5rem}
+  .nav-btn{padding:.45rem 1rem;border:1px solid #ddd;border-radius:8px;background:#fff;color:#666;font-size:13px;cursor:pointer;transition:all .15s}
+  .nav-btn.active{background:#e8f0fe;border-color:#4285f4;color:#1a73e8;font-weight:500}
+  .page{display:none}
+  .page.active{display:block}
+  .card{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:1.25rem;margin-bottom:.75rem}
+  .q-label{font-size:15px;font-weight:500;margin-bottom:.75rem;line-height:1.5;color:#1a1a1a}
+  .sec-title{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.08em;margin:1.5rem 0 .75rem}
+  .sec-banner{background:#f0f4ff;border:1px solid #c5d0f5;border-radius:8px;padding:.75rem 1rem;margin-bottom:.75rem;font-size:13px;color:#3a57c9;line-height:1.5}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.5rem}
+  .f-field{display:flex;flex-direction:column;gap:.35rem}
+  .f-field label{font-size:13px;color:#666}
+  .f-field input{padding:.55rem .75rem;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;color:#1a1a1a;outline:none}
+  .f-field input:focus{border-color:#4285f4;box-shadow:0 0 0 3px rgba(66,133,244,.15)}
+  .yn-row{display:flex;gap:.5rem;flex-wrap:wrap}
+  .yn-btn{padding:.5rem 1rem;border:1px solid #ddd;border-radius:8px;background:#fff;color:#1a1a1a;font-size:14px;cursor:pointer;transition:all .15s;line-height:1.4}
+  .yn-btn:hover{background:#f5f5f3;border-color:#bbb}
+  .yn-btn.s-ok{background:#e6f4ea;border-color:#34a853;color:#1e7e34}
+  .yn-btn.s-mid{background:#fef7e0;border-color:#fbbc04;color:#a07000}
+  .yn-btn.s-no{background:#fce8e6;border-color:#ea4335;color:#c62828}
+  .opts{display:flex;flex-direction:column;gap:.5rem}
+  .opt{display:flex;align-items:flex-start;gap:.75rem;cursor:pointer;font-size:14px;color:#1a1a1a;line-height:1.5;padding:.5rem .75rem;border-radius:8px;border:1px solid transparent;transition:all .15s}
+  .opt:hover{background:#f5f5f3;border-color:#ddd}
+  .opt.sel{background:#e8f0fe;border-color:#4285f4;color:#1a73e8}
+  .opt input[type=radio]{margin-top:3px;accent-color:#4285f4}
+  .submit-btn{margin-top:1.5rem;width:100%;padding:.85rem;background:#1a73e8;border:none;border-radius:8px;font-size:15px;font-weight:500;color:#fff;cursor:pointer;transition:background .15s}
+  .submit-btn:hover{background:#1557b0}
+  .badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600}
+  .b-green{background:#e6f4ea;color:#1e7e34}
+  .b-amber{background:#fef7e0;color:#a07000}
+  .b-red{background:#fce8e6;color:#c62828}
+  .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+  .metric{background:#f5f5f3;border-radius:8px;padding:1rem;text-align:center}
+  .metric-val{font-size:22px;font-weight:600;color:#1a1a1a}
+  .metric-lbl{font-size:11px;color:#888;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+  th{text-align:left;font-size:12px;font-weight:600;color:#888;padding:8px 10px;border-bottom:1px solid #eee}
+  td{padding:10px;border-bottom:1px solid #eee;color:#1a1a1a;vertical-align:middle;word-break:break-word}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafafa}
+  .empty-state{text-align:center;padding:3rem 1rem;color:#888;font-size:14px}
+  .result-card{border-radius:12px;padding:1.5rem;text-align:center;border:1px solid;margin-bottom:1rem}
+  .r-green{background:#e6f4ea;border-color:#34a853;color:#1e7e34}
+  .r-amber{background:#fef7e0;border-color:#fbbc04;color:#a07000}
+  .r-red{background:#fce8e6;border-color:#ea4335;color:#c62828}
+  .result-card h2{font-size:22px;font-weight:600;margin-bottom:.5rem}
+  .result-card .sub{font-size:14px;opacity:.8;margin-bottom:1rem}
+  .score-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:400px;margin:0 auto}
+  .score-mini div{text-align:center}
+  .score-mini .val{font-size:18px;font-weight:600}
+  .score-mini .lbl{font-size:11px;opacity:.7}
+  .pwd-box{max-width:300px;margin:4rem auto;text-align:center}
+  .pwd-box h3{font-size:16px;font-weight:600;margin-bottom:.5rem;color:#1a1a1a}
+  .pwd-box p{font-size:13px;color:#888;margin-bottom:1rem}
+  .pwd-input{width:100%;padding:.6rem .75rem;border:1px solid #ddd;border-radius:8px;font-size:14px;margin-bottom:.75rem;outline:none}
+  .pwd-input:focus{border-color:#4285f4;box-shadow:0 0 0 3px rgba(66,133,244,.15)}
+  .pwd-err{color:#c62828;font-size:13px;margin-bottom:.75rem;display:none}
+  .detail-btn{font-size:12px;padding:4px 10px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;color:#666}
+  .detail-btn:hover{background:#f5f5f3}
+  .danger-btn{margin-top:1rem;padding:.55rem 1.25rem;border:1px solid #ea4335;border-radius:8px;background:#fff;color:#c62828;font-size:13px;cursor:pointer}
+  .danger-btn:hover{background:#fce8e6}
+  .detail-panel{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:1.25rem;margin-top:1rem}
+  .detail-row{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f0f0ee;font-size:13px;gap:1rem}
+  .detail-row:last-child{border-bottom:none}
+  .detail-lbl{color:#888;min-width:160px;flex-shrink:0}
+  .detail-val{color:#1a1a1a;text-align:right}
+  .detail-score{color:#aaa;font-size:12px}
+  @media(max-width:500px){
+    .info-grid{grid-template-columns:1fr}
+    .metric-grid{grid-template-columns:repeat(2,1fr)}
+    .score-mini{grid-template-columns:repeat(2,1fr)}
+    table{font-size:12px}
+    th,td{padding:7px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Entrevista — Operador de Traslado</h1>
+    <p>Proceso de seleccion interno</p>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showPage('form')">Formulario candidato</button>
+    <button class="nav-btn" onclick="showPage('dash-login')">Dashboard reclutador</button>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div id="page-form" class="page active">
+    <div id="form-view">
+
+      <div class="sec-title">Datos del candidato</div>
+      <div class="card">
+        <div class="info-grid">
+          <div class="f-field"><label>Nombre completo *</label><input type="text" id="f-nombre" placeholder="Nombre y apellido"></div>
+          <div class="f-field"><label>Edad *</label><input type="number" id="f-edad" min="18" max="65" placeholder="Edad"></div>
+          <div class="f-field"><label>Telefono</label><input type="text" id="f-tel" placeholder="10 digitos"></div>
+          <div class="f-field"><label>Fecha</label><input type="date" id="f-fecha"></div>
+        </div>
+      </div>
+
+      <div class="sec-title">Seccion 1 — Aptitud operativa</div>
+
+      <div class="card">
+        <div class="q-label">1. Al recibir un vehiculo para traslado notas un golpe no reportado. ¿Que haces?</div>
+        <div class="yn-row" id="q-op1"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">2. ¿Con que frecuencia usas aplicaciones en tu telefono (mapas, WhatsApp, apps de trabajo)?</div>
+        <div class="yn-row" id="q-op2"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">3. El horario base es 9:00–18:00 con posibilidad de horas extras, dias festivos y descansos laborados. ¿Lo aceptas?</div>
+        <div class="yn-row" id="q-op3"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">4. En ocasiones deberás trasladarte caminando entre naves. ¿Tienes algun impedimento fisico?</div>
+        <div class="yn-row" id="q-op4"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">5. Si cometes un error al mover un vehiculo (lo rayas levemente), ¿que haces?</div>
+        <div class="yn-row" id="q-op5"></div>
+      </div>
+
+      <div class="sec-title">Seccion 2 — Evaluacion psicologica</div>
+
+      <div class="card">
+        <div class="q-label">6. Tienes 20 minutos para entregar un vehiculo pero el trafico no te lo permite. ¿Que haces primero?</div>
+        <div class="opts" id="q-psi1"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">7. Un companero te pide que firmes una entrega sin revisar el vehiculo porque "el ya lo reviso". ¿Que haces?</div>
+        <div class="opts" id="q-psi2"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">8. Llevas 3 horas de traslados sin errores. En el siguiente vehiculo, ¿como aplicas tu atencion?</div>
+        <div class="opts" id="q-psi3"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">9. Tienes dia libre planeado pero te piden cubrirlo por urgencia. ¿Como reaccionas?</div>
+        <div class="opts" id="q-psi4"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">10. Tu supervisor te corrige frente a companeros por algo que hiciste mal. ¿Como respondes?</div>
+        <div class="opts" id="q-psi5"></div>
+      </div>
+
+      <div class="sec-title">Seccion 3 — Post prueba de manejo</div>
+      <div class="sec-banner">Esta seccion la completa el asistente al terminar la prueba de manejo, antes de subir con el responsable de contratacion.</div>
+
+      <div class="card">
+        <div class="q-label">11. Durante el recorrido, ¿hubo algo que llamara su atencion o que cambiaria de la forma en que se hace el traslado?</div>
+        <div class="opts" id="q-man1"></div>
+      </div>
+      <div class="card">
+        <div class="q-label">12. Si le ofrecieramos el puesto hoy, ¿que seria lo primero que haria al llegar a casa?</div>
+        <div class="opts" id="q-man2"></div>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Enviar formulario completo</button>
+    </div>
+
+    <div id="success-view" style="display:none;padding:1rem 0">
+      <div id="result-summary"></div>
+      <p style="text-align:center;font-size:13px;color:#888;margin:.75rem 0 1rem">Resultado guardado. Puedes subir con el responsable.</p>
+      <button class="submit-btn" style="background:#fff;color:#1a73e8;border:1px solid #4285f4" onclick="resetForm()">Nuevo formulario</button>
+    </div>
+  </div>
+
+  <!-- LOGIN DASHBOARD -->
+  <div id="page-dash-login" class="page">
+    <div class="pwd-box">
+      <h3>Acceso reclutador</h3>
+      <p>Ingresa la contrasena para ver los resultados</p>
+      <input class="pwd-input" type="password" id="pwd-input" placeholder="Contrasena">
+      <div class="pwd-err" id="pwd-err">Contrasena incorrecta</div>
+      <button class="submit-btn" onclick="checkPwd()">Entrar al dashboard</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dash" class="page">
+    <div id="dash-content"></div>
+  </div>
+
+</div>
+
+<script>
+const PASS = 'kavak2025';
+const STORAGE_KEY = 'entrevistas_traslado_v2';
+
+const opQs = [
+  {id:'op1',opts:[{t:'Lo reporto de inmediato antes de moverlo',v:'si'},{t:'Lo traslado y lo menciono al llegar',v:'no'}],scores:{si:2,no:0}},
+  {id:'op2',opts:[{t:'Las uso con facilidad todos los dias',v:'si'},{t:'Poca experiencia pero aprendo rapido',v:'med'},{t:'Me cuesta usarlas',v:'no'}],scores:{si:2,med:1,no:0}},
+  {id:'op3',opts:[{t:'Lo acepto completamente',v:'si'},{t:'Acepto extras ocasionales, no siempre',v:'med'},{t:'Prefiero no trabajar fuera del horario base',v:'no'}],scores:{si:2,med:1,no:0}},
+  {id:'op4',opts:[{t:'No, ningun impedimento',v:'si'},{t:'Si, tengo una limitacion',v:'no'}],scores:{si:2,no:0}},
+  {id:'op5',opts:[{t:'Lo reporto de inmediato a mi supervisor',v:'si'},{t:'Evaluo si es grave antes de reportarlo',v:'med'},{t:'Espero a ver si alguien lo nota',v:'no'}],scores:{si:2,med:1,no:0}}
+];
+
+const psiQs = [
+  {id:'psi1',opts:[{t:'Aviso de inmediato a mi supervisor y propongo una solucion',c:true},{t:'Acelero para llegar a tiempo como sea',c:false},{t:'Espero que la situacion se resuelva sola',c:false},{t:'Llego cuando pueda, el trafico no es mi culpa',c:false}]},
+  {id:'psi2',opts:[{t:'Lo firmo para no generar conflicto',c:false},{t:'Insisto en revisar yo mismo antes de firmar',c:true},{t:'Le creo, el ya lo reviso',c:false},{t:'Aviso a un superior sin decirle nada al companero',c:false}]},
+  {id:'psi3',opts:[{t:'Un poco menos, ya tengo el ritmo y confio en mi experiencia',c:false},{t:'Igual que el primero; cada vehiculo es una revision nueva',c:true},{t:'Me apoyo en lo que recuerdo para ir mas rapido',c:false},{t:'Solo reviso lo que me parece importante',c:false}]},
+  {id:'psi4',opts:[{t:'Me niego, es mi dia libre y lo tenia planeado',c:false},{t:'Acepto sin cuestionarlo, siempre digo que si',c:false},{t:'Evaluo si puedo; si apoyo espero reconocimiento o compensacion',c:true},{t:'Acepto pero guardo el resentimiento',c:false}]},
+  {id:'psi5',opts:[{t:'Me molesta pero no digo nada',c:false},{t:'Lo confronto de inmediato para defenderme',c:false},{t:'Escucho, reconozco el error y me comprometo a mejorarlo',c:true},{t:'Asiento pero internamente ignoro el comentario',c:false}]}
+];
+
+const manQs = [
+  {id:'man1',opts:[{t:'Todo estuvo bien, no cambiaria nada',score:0},{t:'Me parece un trabajo rutinario pero lo haria bien',score:1},{t:'Me gusto el ritmo y el manejo, me siento comodo',score:2},{t:'Fue mas fisico y operativo de lo que esperaba',score:0}]},
+  {id:'man2',opts:[{t:'Avisarle a mi familia que consegui trabajo',score:2},{t:'Revisar los detalles del contrato antes de decidir',score:2},{t:'Aceptaria sin pensarlo dos veces',score:1},{t:'Lo pensaria con calma esta noche',score:0}]}
+];
+
+const ans = {};
+
+function buildForm() {
+  opQs.forEach(q => {
+    const el = document.getElementById('q-' + q.id);
+    if (!el) return;
+    el.innerHTML = q.opts.map(o =>
+      `<button class="yn-btn" data-q="${q.id}" data-v="${o.v}" onclick="pickYN(this,'${q.id}','${o.v}')">${o.t}</button>`
+    ).join('');
+  });
+  [...psiQs, ...manQs].forEach(q => {
+    const el = document.getElementById('q-' + q.id);
+    if (!el) return;
+    el.innerHTML = q.opts.map((o, i) =>
+      `<label class="opt" onclick="pickOpt('${q.id}',${i})"><input type="radio" name="${q.id}"> ${o.t}</label>`
+    ).join('');
+  });
+  document.getElementById('f-fecha').value = new Date().toISOString().split('T')[0];
+}
+
+function pickYN(btn, qid, val) {
+  ans[qid] = val;
+  document.querySelectorAll(`[data-q="${qid}"]`).forEach(b => b.classList.remove('s-ok','s-mid','s-no'));
+  btn.classList.add(val === 'si' ? 's-ok' : val === 'med' ? 's-mid' : 's-no');
+}
+
+function pickOpt(qid, idx) {
+  ans[qid] = idx;
+  document.querySelectorAll(`#q-${qid} .opt`).forEach((l, i) => l.classList.toggle('sel', i === idx));
+}
+
+function calcScore() {
+  let op = 0, psi = 0, man = 0;
+  opQs.forEach(q => { op += (q.scores[ans[q.id]] || 0); });
+  psiQs.forEach(q => { if (ans[q.id] !== undefined && q.opts[ans[q.id]]?.c) psi += 2; });
+  manQs.forEach(q => { if (ans[q.id] !== undefined) man += q.opts[ans[q.id]]?.score || 0; });
+  const total = op + psi + man;
+  const pct = Math.round((total / 24) * 100);
+  let status, cls, rcls;
+  if (pct >= 80) { status = 'Candidato para contratacion'; cls = 'b-green'; rcls = 'r-green'; }
+  else if (pct >= 50) { status = 'Candidato con seguimiento'; cls = 'b-amber'; rcls = 'r-amber'; }
+  else { status = 'No candidato a avanzar'; cls = 'b-red'; rcls = 'r-red'; }
+  return { op, psi, man, total, pct, status, cls, rcls };
+}
+
+function submitForm() {
+  const nombre = document.getElementById('f-nombre').value.trim();
+  if (!nombre) { alert('Por favor ingresa el nombre del candidato.'); return; }
+  if (Object.keys(ans).length < 10) { alert('Por favor responde al menos las primeras 10 preguntas.'); return; }
+  const score = calcScore();
+  const record = {
+    id: Date.now(),
+    fecha: document.getElementById('f-fecha').value,
+    nombre,
+    edad: document.getElementById('f-edad').value,
+    tel: document.getElementById('f-tel').value,
+    ...score,
+    respuestas: { ...ans }
+  };
+  const records = loadRecords();
+  records.push(record);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+
+  document.getElementById('result-summary').innerHTML = `
+    <div class="result-card ${score.rcls}">
+      <h2>${score.status}</h2>
+      <div class="sub">${nombre}</div>
+      <div class="score-mini">
+        <div><div class="val">${score.op}/10</div><div class="lbl">Operativo</div></div>
+        <div><div class="val">${score.psi}/10</div><div class="lbl">Psicologico</div></div>
+        <div><div class="val">${score.man}/4</div><div class="lbl">Manejo</div></div>
+        <div><div class="val">${score.pct}%</div><div class="lbl">Total</div></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('success-view').style.display = 'block';
+}
+
+function loadRecords() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch (e) { return []; }
+}
+
+function resetForm() {
+  Object.keys(ans).forEach(k => delete ans[k]);
+  document.querySelectorAll('.yn-btn').forEach(b => b.classList.remove('s-ok','s-mid','s-no'));
+  document.querySelectorAll('.opt').forEach(l => l.classList.remove('sel'));
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  ['f-nombre','f-edad','f-tel'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  document.getElementById('f-fecha').value = new Date().toISOString().split('T')[0];
+  document.getElementById('form-view').style.display = 'block';
+  document.getElementById('success-view').style.display = 'none';
+}
+
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (p === 'dash-login') {
+    if (sessionStorage.getItem('dash-auth') === '1') { showDash(); return; }
+    document.getElementById('page-dash-login').classList.add('active');
+    document.querySelectorAll('.nav-btn')[1].classList.add('active');
+  } else if (p === 'dash') {
+    document.getElementById('page-dash').classList.add('active');
+    document.querySelectorAll('.nav-btn')[1].classList.add('active');
+    renderDash();
+  } else {
+    document.getElementById('page-form').classList.add('active');
+    document.querySelectorAll('.nav-btn')[0].classList.add('active');
+  }
+}
+
+function checkPwd() {
+  if (document.getElementById('pwd-input').value === PASS) {
+    sessionStorage.setItem('dash-auth', '1');
+    document.getElementById('pwd-err').style.display = 'none';
+    showDash();
+  } else {
+    document.getElementById('pwd-err').style.display = 'block';
+  }
+}
+
+function showDash() {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-dash').classList.add('active');
+  document.querySelectorAll('.nav-btn')[1].classList.add('active');
+  renderDash();
+}
+
+function renderDash() {
+  const el = document.getElementById('dash-content');
+  const records = loadRecords();
+  if (!records.length) {
+    el.innerHTML = '<div class="empty-state">Aun no hay formularios enviados.<br>Comparte el link con los candidatos para ver resultados aqui.</div>';
+    return;
+  }
+  const total = records.length;
+  const aptos = records.filter(r => r.pct >= 80).length;
+  const seg = records.filter(r => r.pct >= 50 && r.pct < 80).length;
+  const no = records.filter(r => r.pct < 50).length;
+
+  let rows = '';
+  records.sort((a, b) => b.id - a.id).forEach(r => {
+    rows += `<tr>
+      <td style="font-weight:500">${r.nombre}</td>
+      <td>${r.fecha || '—'}</td>
+      <td>${r.edad || '—'}</td>
+      <td>${r.op}/10</td>
+      <td>${r.psi}/10</td>
+      <td>${r.man != null ? r.man + '/4' : '—'}</td>
+      <td style="font-weight:600">${r.pct}%</td>
+      <td><span class="badge ${r.cls}">${r.status}</span></td>
+      <td><button class="detail-btn" onclick="showDetail(${r.id})">Ver</button></td>
+    </tr>`;
+  });
+
+  el.innerHTML = `
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-val">${total}</div><div class="metric-lbl">Total candidatos</div></div>
+      <div class="metric"><div class="metric-val" style="color:#1e7e34">${aptos}</div><div class="metric-lbl">Para contratacion</div></div>
+      <div class="metric"><div class="metric-val" style="color:#a07000">${seg}</div><div class="metric-lbl">Con seguimiento</div></div>
+      <div class="metric"><div class="metric-val" style="color:#c62828">${no}</div><div class="metric-lbl">No avanzan</div></div>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th style="width:18%">Nombre</th>
+          <th style="width:9%">Fecha</th>
+          <th style="width:6%">Edad</th>
+          <th style="width:9%">Operativo</th>
+          <th style="width:9%">Psicologico</th>
+          <th style="width:7%">Manejo</th>
+          <th style="width:6%">Total</th>
+          <th style="width:22%">Estatus</th>
+          <th style="width:8%"></th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div id="detail-panel"></div>
+    <button class="danger-btn" onclick="clearAll()">Borrar todos los registros</button>
+  `;
+  window._records = records;
+}
+
+function showDetail(id) {
+  const r = window._records.find(x => x.id === id);
+  if (!r) return;
+  const allQs = [
+    {lbl:'Reporte de danos',qid:'op1',type:'op',q:opQs[0]},
+    {lbl:'Uso de apps',qid:'op2',type:'op',q:opQs[1]},
+    {lbl:'Disponibilidad horario',qid:'op3',type:'op',q:opQs[2]},
+    {lbl:'Movilidad entre naves',qid:'op4',type:'op',q:opQs[3]},
+    {lbl:'Honestidad ante errores',qid:'op5',type:'op',q:opQs[4]},
+    {lbl:'Comunicacion bajo presion',qid:'psi1',type:'psi',q:psiQs[0]},
+    {lbl:'Integridad social',qid:'psi2',type:'psi',q:psiQs[1]},
+    {lbl:'Consistencia y atencion',qid:'psi3',type:'psi',q:psiQs[2]},
+    {lbl:'Flexibilidad real',qid:'psi4',type:'psi',q:psiQs[3]},
+    {lbl:'Madurez ante feedback',qid:'psi5',type:'psi',q:psiQs[4]},
+    {lbl:'Percepcion del trabajo',qid:'man1',type:'man',q:manQs[0]},
+    {lbl:'Interes en el puesto',qid:'man2',type:'man',q:manQs[1]}
+  ];
+  const rows = allQs.map(item => {
+    let respText = '—', scoreText = '—';
+    const val = r.respuestas?.[item.qid];
+    if (item.type === 'op' && val !== undefined) {
+      const opt = item.q.opts.find(o => o.v === val);
+      respText = opt ? opt.t : '—';
+      scoreText = (item.q.scores[val] || 0) + '/2';
+    } else if ((item.type === 'psi' || item.type === 'man') && val !== undefined) {
+      const opt = item.q.opts[val];
+      respText = opt ? opt.t : '—';
+      scoreText = item.type === 'psi' ? (opt?.c ? 2 : 0) + '/2' : (opt?.score || 0) + '/2';
+    }
+    return `<div class="detail-row"><span class="detail-lbl">${item.lbl}</span><span class="detail-val">${respText} <span class="detail-score">(${scoreText})</span></span></div>`;
+  }).join('');
+
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="detail-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <div>
+          <div style="font-size:16px;font-weight:600">${r.nombre}</div>
+          <div style="font-size:13px;color:#888">${r.fecha || ''} ${r.edad ? '· ' + r.edad + ' anos' : ''} ${r.tel ? '· ' + r.tel : ''}</div>
+        </div>
+        <span class="badge ${r.cls}">${r.status}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem">
+        <div class="metric"><div class="metric-val">${r.op}/10</div><div class="metric-lbl">Operativo</div></div>
+        <div class="metric"><div class="metric-val">${r.psi}/10</div><div class="metric-lbl">Psicologico</div></div>
+        <div class="metric"><div class="metric-val">${r.man != null ? r.man : '-'}/4</div><div class="metric-lbl">Manejo</div></div>
+        <div class="metric"><div class="metric-val">${r.pct}%</div><div class="metric-lbl">Total</div></div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem">Detalle por pregunta</div>
+      ${rows}
+      <button class="detail-btn" style="margin-top:1rem" onclick="document.getElementById('detail-panel').innerHTML=''">Cerrar</button>
+    </div>
+  `;
+  document.getElementById('detail-panel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function clearAll() {
+  if (!confirm('¿Seguro que deseas borrar todos los registros? Esta accion no se puede deshacer.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderDash();
+}
+
+buildForm();
+</script>
+</body>
+</html>
